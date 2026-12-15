@@ -1,227 +1,29 @@
-/* ==========================================================
-   PORTFOLIO COPILOT — FIXED Q&A DATA
-   ----------------------------------------------------------
-   No keyword matching. No scoring. No guessing.
-   Every question the user can ask is listed here, with a
-   pre-written answer attached directly to it.
-
-   Structure:
-   TOPICS = [
-     { id, label, icon, questions: [
-         { id, question, answer (HTML string), links: [...] }
-     ]}
-   ]
-========================================================== */
-
+// Topic label, followed by [question, answer, optional links] entries.
 const TOPICS = [
-
-  {
-    id: "projects",
-    label: "Projects",
-    icon: "folder-kanban",
-    questions: [
-
-      {
-        id: "neuronudge",
-        question: "Tell me about NeuroNudge",
-        answer: `
-          <h4>NeuroNudge — AI Mental Wellness Platform</h4>
-          <p>An AI-powered platform that gives students an approachable first step toward mental wellness support, with an AI chatbot, appointment booking and curated resources.</p>
-          <p><strong>Tech stack:</strong> Spring Boot, Spring Security, JWT, MongoDB, Groq AI, HTML/CSS/JS</p>
-          <p><strong>Key features:</strong></p>
-          <ul>
-            <li>AI-powered chatbot for first-line guidance</li>
-            <li>Secure JWT-based authentication</li>
-            <li>Student dashboard &amp; appointment booking</li>
-            <li>Role-based access control</li>
-          </ul>
-        `,
-        links: [
-          { label: "View on GitHub", url: "https://github.com/mehulprajapati2610" }
-        ]
-      },
-
-      {
-        id: "dosehope",
-        question: "Tell me about DoseHope",
-        answer: `
-          <h4>DoseHope — Medicine Donation Platform</h4>
-          <p>A backend-driven platform connecting medicine donors, NGOs and volunteers, with a verified donation and tracking workflow.</p>
-          <p><strong>Tech stack:</strong> Spring Boot, Spring Security, JWT, MySQL, HTML/CSS/JS</p>
-          <p><strong>Key features:</strong></p>
-          <ul>
-            <li>JWT authentication &amp; role-based access</li>
-            <li>Medicine listing &amp; donation request workflow</li>
-            <li>Volunteer approval workflow</li>
-            <li>REST APIs for all core operations</li>
-          </ul>
-          <p>Deployed live on Render, including resolving Docker/Render config and MySQL connectivity for production.</p>
-        `,
-        links: [
-          { label: "View on GitHub", url: "https://github.com/mehulprajapati2610" }
-        ]
-      },
-
-      {
-        id: "chatverse",
-        question: "Tell me about ChatVerse",
-        answer: `
-          <h4>ChatVerse — AI Character Conversation Platform</h4>
-          <p>Combines backend engineering with LLMs to create natural conversations with fictional characters, instead of a generic AI chat box.</p>
-          <p><strong>Tech stack:</strong> Spring Boot, Groq API, LLMs, HTML/CSS/JS</p>
-          <p><strong>Key features:</strong></p>
-          <ul>
-            <li>Real-time AI conversations</li>
-            <li>Multiple fictional character personas</li>
-            <li>Prompt engineering for personality consistency</li>
-          </ul>
-        `,
-        links: [
-          { label: "View on GitHub", url: "https://github.com/mehulprajapati2610" }
-        ]
-      },
-
-      {
-        id: "which-project-strongest",
-        question: "Which project best shows your backend skills?",
-        answer: `
-          <p>NeuroNudge and DoseHope are the strongest examples. Both required designing the full backend from scratch — REST APIs, JWT authentication, Spring Security and a real database (MongoDB for NeuroNudge, MySQL for DoseHope) — and DoseHope was taken all the way to a live production deployment on Render, including debugging real deployment issues.</p>
-        `,
-        links: []
-      }
-
-    ]
-  },
-
-  {
-    id: "skills",
-    label: "Skills & Tech Stack",
-    icon: "code-2",
-    questions: [
-
-      {
-        id: "tech-stack",
-        question: "What's your overall tech stack?",
-        answer: `
-          <p><strong>Backend:</strong> Java, Spring Boot, Spring Security, JWT, REST APIs</p>
-          <p><strong>Databases:</strong> MySQL, MongoDB</p>
-          <p><strong>Frontend:</strong> HTML5, CSS3, JavaScript</p>
-          <p><strong>Tools:</strong> Git, GitHub, Postman, IntelliJ IDEA, VS Code, Maven</p>
-          <p><strong>Currently learning:</strong> System Design, Docker, AWS, Microservices</p>
-        `,
-        links: []
-      },
-
-      {
-        id: "strongest-skill",
-        question: "What's your strongest skill?",
-        answer: `
-          <p>Backend development using Java and Spring Boot. It's where I spend most of my time — designing REST APIs, authentication systems and clean application architecture.</p>
-        `,
-        links: []
-      },
-
-      {
-        id: "database-choice",
-        question: "MySQL or MongoDB — which do you prefer?",
-        answer: `
-          <p>It depends on the project. I use MongoDB when the data is flexible and document-based (like NeuroNudge), and MySQL when the data is structured and relational (like DoseHope).</p>
-        `,
-        links: []
-      },
-
-      {
-        id: "currently-learning",
-        question: "What are you currently learning?",
-        answer: `
-          <p>System Design, Docker, Advanced Spring Boot, Spring Security and AWS — with Microservices, Kubernetes, Redis and Kafka next on the list.</p>
-        `,
-        links: []
-      }
-
-    ]
-  },
-
-  {
-    id: "background",
-    label: "Education & Background",
-    icon: "graduation-cap",
-    questions: [
-
-      {
-        id: "education",
-        question: "What's your educational background?",
-        answer: `
-          <p>I'm pursuing a Bachelor of Technology in Computer Science Engineering at Silver Oak University, currently in my final year, graduating in 2027.</p>
-          <p>Favorite subjects: Data Structures, Operating Systems, DBMS, Computer Networks and Software Engineering.</p>
-        `,
-        links: []
-      },
-
-      {
-        id: "experience",
-        question: "Do you have any work experience?",
-        answer: `
-          <p>No professional industry experience yet — but I've built complete, production-style backend applications from scratch (NeuroNudge, DoseHope, ChatVerse), which means real practice with architecture, authentication, databases and deployment.</p>
-        `,
-        links: []
-      },
-
-      {
-        id: "career-goals",
-        question: "What kind of role are you looking for?",
-        answer: `
-          <p>Software Engineer / Backend Developer roles, ideally working with Java and Spring Boot. I'm currently looking for a Software Engineering Internship, on a team where I can keep learning while contributing.</p>
-        `,
-        links: []
-      }
-
-    ]
-  },
-
-  {
-    id: "contact",
-    label: "Contact & Resume",
-    icon: "mail",
-    questions: [
-
-      {
-        id: "contact-info",
-        question: "How can I contact you?",
-        answer: `
-          <p>📧 prajapatimehul2610@gmail.com</p>
-          <p>💻 <a href="https://github.com/mehulprajapati2610" target="_blank">GitHub</a></p>
-          <p>🔗 <a href="https://linkedin.com/in/mehul-prajapati" target="_blank">LinkedIn</a></p>
-        `,
-        links: []
-      },
-
-      {
-        id: "resume",
-        question: "Can I see your resume?",
-        answer: `
-          <p>Sure — you can download it below.</p>
-        `,
-        links: [
-          { label: "Download Resume", url: "Resume mehul.pdf", download: true }
-        ]
-      }
-
-    ]
-  }
-
+  ["Projects", [
+    ["What did you build in NeuroNudge?","I built a student wellness platform with burnout scoring, a support chatbot, and appointment booking. The chatbot can give a simpler fallback response if the AI call fails.",[["View NeuroNudge","https://github.com/mehulprajapati2610/neuronudge"]]],
+    ["What is Q-Sketch?","I co-developed Q-Sketch so learners can build two-qubit circuits with X, H, and CNOT gates, inspect measurement probabilities, and solve target-state puzzles. It also has a Concept Editor for personal notes. We used React, Tailwind CSS, Supabase, and PostgreSQL.",[["View GitHub","https://github.com/aarchee93/Qsketch"],["Try Live Demo","https://qsketch.netlify.app/"]]],
+    ["What did you build in DoseHope?","I built a medicine donation and expiry-tracking platform. Donors can list unused medicines, and volunteers can review and track donations. The backend uses Java, Spring Boot, and MySQL, with JWT authentication and role-based access.",[["View DoseHope","https://github.com/mehulprajapati2610/DoseHopeProject"]]],
+    ["Which project shows your Java backend work?","Start with NeuroNudge. Its Java and Spring Boot backend has 15+ secure REST APIs, JWT authentication, Google OAuth, and asynchronous notifications.",[["View NeuroNudge","https://github.com/mehulprajapati2610/neuronudge"]]]
+  ]],
+  ["How I Build with AI", [
+    ["How do you use AI to build software faster?","I use AI to compare approaches, draft repetitive code, and explore likely causes when something breaks. For my portfolio, I used it to review the first screen at desktop and phone widths, then turned that review into a small set of changes instead of rebuilding the page."],
+    ["Where have you integrated AI into a product?","In NeuroNudge, an LLM helps power the support chatbot. If the AI call fails, the app can still return a simpler response. I designed for that failure so one unavailable service wouldn’t leave the user with nothing."],
+    ["How do you check that AI-assisted changes actually work?","I check the proposed change against the existing code, run it through the same flow a user would, and verify the result before shipping. If the feature depends on an external service, I also check what happens when that service fails."]
+  ]],
+  ["Skills & Tech Stack", [
+    ["What technologies do you work with?","Java and Spring Boot for backend APIs, React and JavaScript for frontend work, and Python with Pandas and NumPy for data analysis. I’ve used MySQL, PostgreSQL, and MongoDB across projects."],
+    ["What kinds of problems do you like solving?","I like taking an unclear problem, breaking it into a plan I can test, and building the pieces it needs. That might mean an API, an interface, or figuring out why something that worked locally breaks after deployment."],
+    ["How do you choose a database?","I look at how the app reads and relates its data. DoseHope uses MySQL for structured donation records. NeuroNudge uses MongoDB, and Q-Sketch uses PostgreSQL through Supabase for signed-in users’ progress and notes."],
+    ["What are you currently learning?","I’m going deeper into system design, Spring Boot, and application security, and getting more practice deploying and debugging my projects."]
+  ]],
+  ["Education & Experience", [
+    ["What’s your educational background?","I’m pursuing a B.Tech in Computer Science and Engineering at Silver Oak College of Engineering & Technology, graduating in 2027. My CGPA is 9.99/10."],
+    ["What did you do in your internships?","At CodeAlpha, I worked on data redundancy detection, input validation, debugging, and a rule-based chatbot. At CSRBOX, I cleaned and analyzed data with Pandas and NumPy, then visualized and reported the findings."],
+    ["What roles are you looking for?","I’m looking for software engineering internships where I can build backend systems or full-stack applications, including products that use AI."]
+  ]],
+  ["Resume & Contact", [
+    ["Can I see your resume?","Yes. You can download my current resume below.",[["Download Resume","resume-mehul-prajapati.pdf",true]]],
+    ["How can I reach you?","You can reach me by email or on LinkedIn.",[["Email me","mailto:prajapatimehul2610@gmail.com"],["LinkedIn","https://www.linkedin.com/in/mehul-prajapati-515945347/"]]]
+  ]]
 ];
-
-/* ==========================================================
-   LOOKUP HELPERS
-========================================================== */
-
-function getTopic(topicId) {
-  return TOPICS.find(t => t.id === topicId) || null;
-}
-
-function getQuestion(topicId, questionId) {
-  const topic = getTopic(topicId);
-  if (!topic) return null;
-  return topic.questions.find(q => q.id === questionId) || null;
-}
