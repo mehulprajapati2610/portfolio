@@ -1,31 +1,3 @@
-/* ==========================================
-   PAGE LOADER
-========================================== */
-
-const loader = document.getElementById("page-loader");
-
-const alreadyVisited = sessionStorage.getItem("portfolioLoaded");
-
-window.addEventListener("load", () => {
-
-    if (alreadyVisited) {
-
-        loader.remove();
-
-        return;
-
-    }
-
-    sessionStorage.setItem("portfolioLoaded", "true");
-
-    setTimeout(() => {
-
-        loader.classList.add("hidden");
-
-    }, 1200);
-
-});
-
 const originalTitle=document.title;
 
 document.addEventListener(
