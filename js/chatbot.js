@@ -1,194 +1,86 @@
-/* ==========================================================
-   PORTFOLIO COPILOT — CONTROLLER
-   ----------------------------------------------------------
-   Button-driven only. No free text input, no keyword
-   matching, no scoring. Every click maps to one fixed
-   answer from qa-data.js.
-========================================================== */
+(() => {
+  const panel = document.getElementById("assistant-window");
+  const toggle = document.getElementById("assistant-toggle");
+  const close = document.getElementById("assistant-close");
+  const messages = document.getElementById("assistant-messages");
+  const menu = document.getElementById("assistant-menu");
+  const back = document.getElementById("assistant-back");
 
-const assistant = document.getElementById("assistant-window");
-const toggle = document.getElementById("assistant-toggle");
-const closeButton = document.getElementById("assistant-close");
-const messages = document.getElementById("assistant-messages");
+  function setOpen(open) {
+    panel.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", (open ? "Close" : "Open") + " Portfolio Guide");
+    if (open) menu.querySelector("button")?.focus();
+    else toggle.focus();
+  }
 
-/* ======================================================
-   OPEN / CLOSE
-====================================================== */
+  function addMessage(text, type, links = []) {
+    const bubble = document.createElement("div");
+    bubble.className = type + "-message";
+    const paragraph = document.createElement("p");
+    paragraph.textContent = text;
+    bubble.append(paragraph);
 
-toggle.addEventListener("click", () => {
-  assistant.classList.toggle("open");
-});
-
-closeButton.addEventListener("click", () => {
-  assistant.classList.remove("open");
-});
-
-/* ======================================================
-   SCROLL
-====================================================== */
-
-function scrollBottom() {
-  messages.scrollTop = messages.scrollHeight;
-}
-
-/* ======================================================
-   RENDER: USER QUESTION BUBBLE
-====================================================== */
-
-function addUserBubble(text) {
-  const div = document.createElement("div");
-  div.className = "user-message";
-  div.textContent = text;
-  messages.appendChild(div);
-  scrollBottom();
-}
-
-/* ======================================================
-   RENDER: BOT ANSWER BUBBLE
-====================================================== */
-
-function addBotBubble(html) {
-  const div = document.createElement("div");
-  div.className = "bot-message";
-  div.innerHTML = html;
-  messages.appendChild(div);
-  scrollBottom();
-}
-
-/* ======================================================
-   RENDER: TOPIC BUTTONS (LEVEL 1)
-====================================================== */
-
-function renderTopicMenu() {
-  const wrap = document.createElement("div");
-  wrap.className = "quick-prompts";
-
-  TOPICS.forEach(topic => {
-    const btn = document.createElement("button");
-    btn.className = "prompt-btn";
-    btn.type = "button";
-    btn.textContent = topic.label;
-    btn.addEventListener("click", () => openTopic(topic.id));
-    wrap.appendChild(btn);
-  });
-
-  messages.appendChild(wrap);
-  scrollBottom();
-}
-
-/* ======================================================
-   RENDER: SUB-QUESTION BUTTONS (LEVEL 2)
-====================================================== */
-
-function renderQuestionMenu(topicId) {
-  const topic = getTopic(topicId);
-  if (!topic) return;
-
-  const wrap = document.createElement("div");
-  wrap.className = "quick-prompts";
-
-  topic.questions.forEach(q => {
-    const btn = document.createElement("button");
-    btn.className = "prompt-btn";
-    btn.type = "button";
-    btn.textContent = q.question;
-    btn.addEventListener("click", () => askQuestion(topicId, q.id));
-    wrap.appendChild(btn);
-  });
-
-  const backBtn = document.createElement("button");
-  backBtn.className = "prompt-btn prompt-btn-back";
-  backBtn.type = "button";
-  backBtn.textContent = "← Back to topics";
-  backBtn.addEventListener("click", () => {
-    addBotBubble("What else would you like to know?");
-    renderTopicMenu();
-  });
-  wrap.appendChild(backBtn);
-
-  messages.appendChild(wrap);
-  scrollBottom();
-}
-
-/* ======================================================
-   FLOW: OPEN A TOPIC
-====================================================== */
-
-function openTopic(topicId) {
-  const topic = getTopic(topicId);
-  if (!topic) return;
-
-  addUserBubble(topic.label);
-
-  setTimeout(() => {
-    addBotBubble(`Here's what I can tell you about <strong>${topic.label}</strong>:`);
-    renderQuestionMenu(topicId);
-  }, 350);
-}
-
-/* ======================================================
-   FLOW: ASK A FIXED QUESTION
-====================================================== */
-
-function askQuestion(topicId, questionId) {
-  const q = getQuestion(topicId, questionId);
-  if (!q) return;
-
-  addUserBubble(q.question);
-
-  const typingId = showTyping();
-
-  setTimeout(() => {
-    removeTyping(typingId);
-
-    let html = q.answer;
-
-    if (q.links && q.links.length) {
-      html += `<div class="assistant-actions">`;
-      q.links.forEach(link => {
-        const downloadAttr = link.download ? "download" : "";
-        html += `<a href="${link.url}" target="_blank" ${downloadAttr}>${link.label} ↗</a>`;
+    if (links.length) {
+      const actions = document.createElement("div");
+      actions.className = "assistant-actions";
+      links.forEach(([label, href, download]) => {
+        const link = document.createElement("a");
+        link.textContent = label;
+        link.href = href;
+        if (download) link.download = "";
+        else if (href.startsWith("https://")) {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        }
+        actions.append(link);
       });
-      html += `</div>`;
+      bubble.append(actions);
     }
 
-    addBotBubble(html);
-    renderQuestionMenu(topicId);
+    messages.append(bubble);
+    messages.scrollTop = messages.scrollHeight;
+  }
 
-  }, 500);
-}
+  function addButton(label, onClick) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "prompt-btn";
+    button.textContent = label;
+    button.addEventListener("click", onClick);
+    menu.append(button);
+  }
 
-/* ======================================================
-   TYPING INDICATOR
-====================================================== */
+  function showTopics(focus = false) {
+    menu.replaceChildren();
+    menu.setAttribute("aria-label", "Topics");
+    back.hidden = true;
+    TOPICS.forEach(([label, questions]) => {
+      addButton(label, () => showQuestions(label, questions));
+    });
+    if (focus) menu.querySelector("button")?.focus();
+  }
 
-function showTyping() {
-  const id = "typing-" + Date.now();
-  const div = document.createElement("div");
-  div.className = "bot-message";
-  div.id = id;
-  div.innerHTML = `
-    <div class="typing-message">
-      <span></span><span></span><span></span>
-    </div>
-  `;
-  messages.appendChild(div);
-  scrollBottom();
-  return id;
-}
+  function showQuestions(label, questions) {
+    menu.replaceChildren();
+    menu.setAttribute("aria-label", label + " questions");
+    back.hidden = false;
+    questions.forEach(([question, answer, links]) => {
+      addButton(question, () => {
+        addMessage(question, "user");
+        addMessage(answer, "bot", links);
+      });
+    });
+    menu.querySelector("button")?.focus();
+  }
 
-function removeTyping(id) {
-  const node = document.getElementById(id);
-  if (node) node.remove();
-}
+  toggle.addEventListener("click", () => setOpen(!panel.classList.contains("open")));
+  close.addEventListener("click", () => setOpen(false));
+  back.addEventListener("click", () => showTopics(true));
+  document.getElementById("assistant").addEventListener("keydown", event => {
+    if (event.key === "Escape" && panel.classList.contains("open")) setOpen(false);
+  });
 
-/* ======================================================
-   INITIAL GREETING
-====================================================== */
-
-window.addEventListener("load", () => {
-  addBotBubble(
-    "👋 Hi! I'm Mehul's portfolio assistant. Pick a topic below to get started."
-  );
-  renderTopicMenu();
-});
+  addMessage("Hi, I’m Mehul’s portfolio guide. Choose a topic to see what I’ve built, what I work with, or how to reach me.", "bot");
+  showTopics();
+})();
