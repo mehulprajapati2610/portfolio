@@ -731,3 +731,7 @@
     #assistant-window .assistant-header { padding-block: 8px; }
     #assistant-menu { max-height: 22dvh; }
 }
+
+#assistant-window {
+    padding-block: 0;
+}
